@@ -15,6 +15,20 @@ The [virtual environment](https://docs.python.org/3/library/venv.html) can be ma
 
 - [PyCharm venv setup](https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html)
 
+# Workspace
+
+This project is managed as an [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/).
+
+More specifically:
+- the `src` acts as a `composition root` for the whole project.
+- each `bounded context` is contained in the corresponding folder under the `packages` one, split into `facade`, `core` and `data-access`.
+- each package containing reusable logic is placed inside the corresponding folder under the `packages/shared` path.
+
+In order to add a new package, the following command can be used
+```
+uv init --lib <path-to-package-subfolder> --name <package-name>
+```
+
 ### Project scripts
 
 Scripts, such as code quality tools, are managed with `poethepoet`, whose scripts are defined inside the
