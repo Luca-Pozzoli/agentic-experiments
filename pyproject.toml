@@ -17,7 +17,10 @@ dependencies = [
 
 [tool.uv.workspace]
 members = [
+    "packages/catalog/core",
+    "packages/catalog/facade",
     "packages/shared/config",
+    "packages/catalog/data-access",
 ]
 
 [tool.uv.sources]

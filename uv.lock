@@ -5,6 +5,9 @@ requires-python = ">=3.15"
 [manifest]
 members = [
     "agentic-experiments",
+    "catalog-core",
+    "catalog-data-access",
+    "catalog-facade",
     "config",
 ]
 
@@ -111,6 +114,33 @@ sdist = { url = "https://files.pythonhosted.org/packages/a1/98/7e457a3b014976887
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl", hash = "sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026", size = 134521, upload-time = "2026-11-01T11:20:05.59Z" },
 ]
+
+[[package]]
+name = "catalog-core"
+version = "0.1.0"
+source = { editable = "packages/catalog/core" }
+
+[[package]]
+name = "catalog-data-access"
+version = "0.1.0"
+source = { editable = "packages/catalog/data-access" }
+dependencies = [
+    { name = "catalog-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "catalog-core", editable = "packages/catalog/core" }]
+
+[[package]]
+name = "catalog-facade"
+version = "0.1.0"
+source = { editable = "packages/catalog/facade" }
+dependencies = [
+    { name = "catalog-core" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "catalog-core", editable = "packages/catalog/core" }]
 
 [[package]]
 name = "certifi"
