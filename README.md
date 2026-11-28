@@ -29,6 +29,11 @@ In order to add a new package, the following command can be used
 uv init --lib <path-to-package-subfolder> --name <package-name>
 ```
 
+In order to add a package among the dependencies of another one, the following command can be used
+```
+uv add --package <target-package> <dependency-package>
+```
+
 ### Project scripts
 
 Scripts, such as code quality tools, are managed with `poethepoet`, whose scripts are defined inside the
