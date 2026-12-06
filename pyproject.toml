@@ -4,13 +4,16 @@ version = "0.1.0"
 description = "Showcase project for agentic workflows"
 requires-python = ">=3.15"
 dependencies = [
-    "a2a-sdk[fastapi]~=1.3.1",
+    "a2a-sdk[fastapi]~=1.4.0",
+    "catalog-core",
+    "catalog-data-access",
+    "catalog-facade",
     "config",
     "dependency-injector~=4.49.1",
     "elasticsearch[async]~=9.5.1",
-    "langchain-openai~=1.8.5",
-    "langgraph~=1.2.24",
-    "pydantic-settings~=2.16.3",
+    "langchain-openai~=1.8.7",
+    "langgraph~=1.2.25",
+    "pydantic-settings~=2.16.4",
     "returns~=0.30.0",
     "typer~=0.29.3",
     "uvicorn~=0.55.0",
@@ -25,6 +28,9 @@ members = [
 ]
 
 [tool.uv.sources]
+catalog-core = { workspace = true }
+catalog-data-access = { workspace = true }
+catalog-facade = { workspace = true }
 config = { workspace = true }
 
 [project.scripts]
@@ -36,13 +42,13 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "hypothesis~=6.170.23",
+    "hypothesis~=6.170.29",
     "poethepoet~=0.49.0",
     "pytest~=9.2.0",
     "pytest-asyncio~=1.5.0",
     "ruff~=0.17.6",
     "testcontainers[elasticsearch]~=4.15.0",
-    "ty~=0.0.112",
+    "ty~=1.2.0",
 ]
 
 [tool.poe]
