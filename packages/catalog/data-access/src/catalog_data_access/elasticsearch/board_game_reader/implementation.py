@@ -59,6 +59,7 @@ class ElasticsearchBoardGameReader:
             )
         except Exception:
             return Failure(CatalogError.UNKNOWN_ERROR)
+        # TODO log record failures without blocking retrieval
         return Fold.collect(
             [
                 BoardGameDocument.from_hit(hit).map(BoardGameDocument.to_read_model)
