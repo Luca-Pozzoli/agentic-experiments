@@ -14,3 +14,10 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 catalog-core = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "hypothesis",
+    "pytest",
+    "pytest-asyncio",
+]

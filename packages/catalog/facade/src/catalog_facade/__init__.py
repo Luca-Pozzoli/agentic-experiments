@@ -1,7 +1,15 @@
-from catalog_facade.board_game_reader import (
+from catalog_facade.board_game import (
+    MAXIMUM_SEARCH_LIMIT,
     BoardGameReadModel,
     BoardGamesReader,
+    SearchBoardGamesHandler,
     SearchBoardGamesQuery,
 )
 
-__all__ = ["BoardGameReadModel", "BoardGamesReader", "SearchBoardGamesQuery"]
+__all__ = [
+    "MAXIMUM_SEARCH_LIMIT",
+    "BoardGameReadModel",
+    "BoardGamesReader",
+    "SearchBoardGamesHandler",
+    "SearchBoardGamesQuery",
+]
