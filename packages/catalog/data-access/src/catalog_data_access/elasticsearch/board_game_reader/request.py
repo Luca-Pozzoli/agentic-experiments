@@ -9,6 +9,7 @@ from catalog_facade import SearchBoardGamesQuery
 class BoardGameSearchRequest:
     query: dict[str, Any]
     size: int
+    sort: list[dict[str, str]]
 
     @classmethod
     def from_query(cls, query: SearchBoardGamesQuery) -> Self:
@@ -21,4 +22,8 @@ class BoardGameSearchRequest:
             filters.append({"range": {BoardGameField.MAXIMUM_PLAYERS: {"gte": query.players}}})
         if query.category:
             filters.append({"term": {BoardGameField.CATEGORY: query.category}})
-        return cls(query={"bool": {"must": must, "filter": filters}}, size=query.limit)
+        return cls(
+            query={"bool": {"must": must, "filter": filters}},
+            sort=[{f"{BoardGameField.NAME}.keyword": "asc"}],
+            size=query.limit,
+        )

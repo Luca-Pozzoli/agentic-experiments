@@ -47,7 +47,10 @@ class ElasticsearchBoardGameReader:
         request: BoardGameSearchRequest = BoardGameSearchRequest.from_query(query)
         try:
             response = await self.client.search(
-                index=self.index, query=request.query, size=request.size
+                index=self.index,
+                query=request.query,
+                sort=request.sort,
+                size=request.size,
             )
         except TransportError:
             return Failure(CatalogError.DATABASE_UNREACHABLE)
