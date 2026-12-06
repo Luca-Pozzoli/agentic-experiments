@@ -7,6 +7,7 @@ dependencies = [
     "a2a-sdk[fastapi]~=1.3.1",
     "config",
     "dependency-injector~=4.49.1",
+    "elasticsearch[async]~=9.5.1",
     "langchain-openai~=1.8.5",
     "langgraph~=1.2.24",
     "pydantic-settings~=2.16.3",
@@ -40,6 +41,7 @@ dev = [
     "pytest~=9.2.0",
     "pytest-asyncio~=1.5.0",
     "ruff~=0.17.6",
+    "testcontainers[elasticsearch]~=4.15.0",
     "ty~=0.0.112",
 ]
 

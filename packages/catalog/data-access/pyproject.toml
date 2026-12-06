@@ -5,6 +5,7 @@ description = "Data access package for catalog context"
 requires-python = ">=3.15"
 dependencies = [
     "catalog-core",
+    "catalog-facade",
 ]
 
 [build-system]
@@ -13,3 +14,12 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 catalog-core = { workspace = true }
+catalog-facade = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "hypothesis",
+    "pytest",
+    "pytest-asyncio",
+    "testcontainers[elasticsearch]",
+]
