@@ -1,7 +1,7 @@
 import base64
 import time
-from collections.abc import Iterator
-from typing import Final, AsyncIterator
+from collections.abc import AsyncIterator, Iterator
+from typing import Final
 from urllib.request import Request, urlopen
 
 import pytest
@@ -37,7 +37,7 @@ def elasticsearch_container_url_fixture() -> Iterator[AnyHttpUrl]:
 
 @pytest_asyncio.fixture
 async def elasticsearch_client_fixture(
-        elasticsearch_container_url_fixture: AnyHttpUrl,
+    elasticsearch_container_url_fixture: AnyHttpUrl,
 ) -> AsyncIterator[AsyncElasticsearch]:
     client: AsyncElasticsearch = AsyncElasticsearch(
         hosts=[str(elasticsearch_container_url_fixture)],
@@ -50,7 +50,9 @@ async def elasticsearch_client_fixture(
 
 
 def _wait_for_authenticated_cluster(url: str) -> None:
-    credentials: str = base64.b64encode(f"elastic:{ELASTICSEARCH_TEST_PASSWORD}".encode()).decode()
+    credentials: str = base64.b64encode(
+        f"elastic:{ELASTICSEARCH_TEST_PASSWORD}".encode()
+    ).decode()
     request: Request = Request(
         f"{url}/_cluster/health", headers={"Authorization": f"Basic {credentials}"}
     )

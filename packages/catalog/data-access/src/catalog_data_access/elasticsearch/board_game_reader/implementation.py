@@ -1,11 +1,12 @@
 from dataclasses import dataclass
 from typing import Any, ClassVar, Final
 
+from catalog_core import CatalogError
+from catalog_facade import BoardGameReadModel, SearchBoardGamesQuery
 from elasticsearch import ApiError, AsyncElasticsearch, TransportError
 from returns.iterables import Fold
 from returns.result import Failure, Result, Success
 
-from catalog_core import CatalogError
 from catalog_data_access.elasticsearch.board_game_reader.document import (
     BoardGameDocument,
 )
@@ -13,14 +14,16 @@ from catalog_data_access.elasticsearch.board_game_reader.request import (
     BoardGameSearchRequest,
 )
 from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
-from catalog_facade import BoardGameReadModel, SearchBoardGamesQuery
 
 BOARD_GAMES_INDEX: Final[str] = "board_games"
 
 BOARD_GAMES_MAPPING: Final[dict[str, Any]] = {
     "dynamic": "strict",
     "properties": {
-        BoardGameField.NAME: {"type": "text", "fields": {"keyword": {"type": "keyword"}}},
+        BoardGameField.NAME: {
+            "type": "text",
+            "fields": {"keyword": {"type": "keyword"}},
+        },
         BoardGameField.MINIMUM_PLAYERS: {"type": "integer"},
         BoardGameField.MAXIMUM_PLAYERS: {"type": "integer"},
         BoardGameField.CATEGORY: {"type": "keyword"},
@@ -42,7 +45,7 @@ class ElasticsearchBoardGameReader:
     }
 
     async def search(
-            self, query: SearchBoardGamesQuery
+        self, query: SearchBoardGamesQuery
     ) -> Result[list[BoardGameReadModel], CatalogError]:
         request: BoardGameSearchRequest = BoardGameSearchRequest.from_query(query)
         try:
@@ -60,7 +63,7 @@ class ElasticsearchBoardGameReader:
                     exc.status_code, CatalogError.UNKNOWN_DATABASE_ERROR
                 )
             )
-        except Exception:
+        except Exception:  # noqa: BLE001
             return Failure(CatalogError.UNKNOWN_ERROR)
         # TODO log record failures without blocking retrieval
         return Fold.collect(

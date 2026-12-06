@@ -1,6 +1,6 @@
 from catalog_facade.board_game_reader import (
-    BoardGamesReader,
     BoardGameReadModel,
+    BoardGamesReader,
     SearchBoardGamesQuery,
 )
 

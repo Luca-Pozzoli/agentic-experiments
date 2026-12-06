@@ -1,19 +1,24 @@
 import string
 from typing import Any, Final
 
+from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
 from hypothesis import strategies
 from hypothesis.strategies import DrawFn, SearchStrategy
-
-from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
 
 MINIMUM_PLAYERS_VALUE: int = 1
 MAXIMUM_PLAYERS_VALUE: int = 16
 CATEGORIES: list[str] = ["strategy", "party", "cooperative", "family"]
-REQUIRED_FIELDS: list[str] = [BoardGameField.NAME, BoardGameField.MINIMUM_PLAYERS, BoardGameField.MAXIMUM_PLAYERS,
-                              BoardGameField.CATEGORY]
+REQUIRED_FIELDS: list[str] = [
+    BoardGameField.NAME,
+    BoardGameField.MINIMUM_PLAYERS,
+    BoardGameField.MAXIMUM_PLAYERS,
+    BoardGameField.CATEGORY,
+]
 
 RANDOM_PLAYER_NUMBER_STRATEGY: Final[strategies.SearchStrategy[int]] = (
-    strategies.integers(min_value=MINIMUM_PLAYERS_VALUE, max_value=MAXIMUM_PLAYERS_VALUE)
+    strategies.integers(
+        min_value=MINIMUM_PLAYERS_VALUE, max_value=MAXIMUM_PLAYERS_VALUE
+    )
 )
 
 

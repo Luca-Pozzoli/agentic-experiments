@@ -1,8 +1,9 @@
 from dataclasses import dataclass
 from typing import Any, Self
 
-from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
 from catalog_facade import SearchBoardGamesQuery
+
+from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
 
 
 @dataclass(frozen=True)
@@ -14,12 +15,18 @@ class BoardGameSearchRequest:
     @classmethod
     def from_query(cls, query: SearchBoardGamesQuery) -> Self:
         must: list[dict[str, Any]] = (
-            [{"match": {BoardGameField.NAME: query.name}}] if query.name else [{"match_all": {}}]
+            [{"match": {BoardGameField.NAME: query.name}}]
+            if query.name
+            else [{"match_all": {}}]
         )
         filters: list[dict[str, Any]] = []
         if query.players is not None:
-            filters.append({"range": {BoardGameField.MINIMUM_PLAYERS: {"lte": query.players}}})
-            filters.append({"range": {BoardGameField.MAXIMUM_PLAYERS: {"gte": query.players}}})
+            filters.append(
+                {"range": {BoardGameField.MINIMUM_PLAYERS: {"lte": query.players}}}
+            )
+            filters.append(
+                {"range": {BoardGameField.MAXIMUM_PLAYERS: {"gte": query.players}}}
+            )
         if query.category:
             filters.append({"term": {BoardGameField.CATEGORY: query.category}})
         return cls(
