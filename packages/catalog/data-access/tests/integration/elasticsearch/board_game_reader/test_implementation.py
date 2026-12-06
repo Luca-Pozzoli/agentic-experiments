@@ -12,8 +12,10 @@ from catalog_data_access.elasticsearch.board_game_reader.implementation import (
     ElasticsearchBoardGameReader,
     BOARD_GAMES_MAPPING,
 )
-from catalog_facade import SearchBoardGamesQuery
-from integration.elasticsearch.board_game_reader.strategy import random_incomplete_board_game_documents
+from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
+from catalog_facade import SearchBoardGamesQuery, BoardGameReadModel
+from integration.elasticsearch.board_game_reader.strategy import random_incomplete_board_game_document, \
+    random_board_game_document_list
 
 
 @asynccontextmanager
@@ -80,7 +82,7 @@ async def test_given_search_on_missing_index_when_retrieving_board_games_then_ex
     suppress_health_check=[HealthCheck.function_scoped_fixture],
     deadline=None,
 )
-@given(document=random_incomplete_board_game_documents())
+@given(document=random_incomplete_board_game_document())
 async def test_given_search_with_incomplete_document_then_expect_record_mapping_failed(
         elasticsearch_client_fixture: AsyncElasticsearch,
         document: dict[str, Any],
@@ -93,3 +95,41 @@ async def test_given_search_with_incomplete_document_then_expect_record_mapping_
         result = await reader.search(SearchBoardGamesQuery())
 
     assert result.failure() == CatalogError.RECORD_MAPPING_FAILED
+
+
+@pytest.mark.asyncio
+@settings(
+    suppress_health_check=[HealthCheck.function_scoped_fixture],
+    deadline=None,
+)
+@given(documents=random_board_game_document_list())
+async def test_given_valid_documents_then_expect_first_read_models_sorted_by_name(
+        elasticsearch_client_fixture: AsyncElasticsearch,
+        documents: list[dict[str, Any]],
+) -> None:
+    query: SearchBoardGamesQuery = SearchBoardGamesQuery()
+    async with temporary_board_games_index(elasticsearch_client_fixture) as index:
+        for position, document in enumerate(documents):
+            await elasticsearch_client_fixture.index(
+                index=index, id=f"game-{position}", document=document
+            )
+        await elasticsearch_client_fixture.indices.refresh(index=index)
+        reader: ElasticsearchBoardGameReader = ElasticsearchBoardGameReader(
+            client=elasticsearch_client_fixture, index=index
+        )
+        result = await reader.search(query)
+
+    expected: list[BoardGameReadModel] = sorted(
+        (
+            BoardGameReadModel(
+                id=f"game-{position}",
+                name=document[BoardGameField.NAME],
+                category=document[BoardGameField.CATEGORY],
+                minimum_players=document[BoardGameField.MINIMUM_PLAYERS],
+                maximum_players=document[BoardGameField.MAXIMUM_PLAYERS],
+            )
+            for position, document in enumerate(documents)
+        ),
+        key=lambda read_model: read_model.name,
+    )[: query.limit]
+    assert result.unwrap() == expected

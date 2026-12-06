@@ -2,7 +2,7 @@ import string
 from typing import Any, Final
 
 from hypothesis import strategies
-from hypothesis.strategies import DrawFn
+from hypothesis.strategies import DrawFn, SearchStrategy
 
 from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
 
@@ -27,7 +27,7 @@ def random_player_range(draw: DrawFn) -> tuple[int, int]:
 
 
 @strategies.composite
-def random_board_game_documents(draw: DrawFn) -> dict[str, Any]:
+def random_board_game_document(draw: DrawFn) -> dict[str, Any]:
     minimum_players, maximum_players = draw(random_player_range())
     return {
         BoardGameField.NAME: draw(
@@ -42,7 +42,14 @@ def random_board_game_documents(draw: DrawFn) -> dict[str, Any]:
 
 
 @strategies.composite
-def random_incomplete_board_game_documents(draw: DrawFn) -> dict[str, Any]:
-    document: dict[str, Any] = draw(random_board_game_documents())
+def random_incomplete_board_game_document(draw: DrawFn) -> dict[str, Any]:
+    document: dict[str, Any] = draw(random_board_game_document())
     missing_field: str = draw(strategies.sampled_from(REQUIRED_FIELDS))
     return {key: value for key, value in document.items() if key != missing_field}
+
+
+def random_board_game_document_list() -> SearchStrategy[list[Any]]:
+    return strategies.lists(
+        random_board_game_document(),
+        unique_by=lambda doc: doc[BoardGameField.NAME],
+    )
