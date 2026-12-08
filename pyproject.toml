@@ -10,13 +10,13 @@ dependencies = [
     "catalog-facade",
     "config",
     "dependency-injector~=4.49.1",
-    "elasticsearch[async]~=9.5.1",
-    "langchain-openai~=1.8.7",
+    "elasticsearch[async]~=9.6.0",
+    "langchain-openai~=1.8.8",
     "langgraph~=1.2.25",
     "pydantic-settings~=2.16.4",
     "returns~=0.30.0",
     "typer~=0.29.3",
-    "uvicorn~=0.55.0",
+    "uvicorn~=0.56.0",
 ]
 
 [tool.uv.workspace]
