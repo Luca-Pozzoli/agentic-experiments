@@ -5,10 +5,12 @@ from pydantic_settings import (
 )
 
 from config.model.facade import FacadeConfig
+from config.model.persistence import PersistenceConfig
 
 
 class AppConfig(BaseSettings):
     facade: FacadeConfig
+    persistence: PersistenceConfig
 
     model_config = SettingsConfigDict(
         env_prefix="APP_",

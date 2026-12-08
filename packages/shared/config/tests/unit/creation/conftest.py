@@ -4,7 +4,7 @@ from typing import Final
 
 import pytest
 from _pytest.fixtures import SubRequest
-from config.model import FacadeKind
+from config.model import FacadeKind, ReadStoreKind
 from pytest import MonkeyPatch
 
 APP_ENV_PREFIX: Final[str] = "APP_"
@@ -12,6 +12,11 @@ APP_ENV_PREFIX: Final[str] = "APP_"
 
 @pytest.fixture(params=list(FacadeKind), ids=lambda kind: kind.name)
 def facade_kind_fixture(request: SubRequest) -> Iterator[FacadeKind]:
+    yield request.param
+
+
+@pytest.fixture(params=list(ReadStoreKind), ids=lambda kind: kind.name)
+def read_store_kind_fixture(request: SubRequest) -> Iterator[ReadStoreKind]:
     yield request.param
 
 

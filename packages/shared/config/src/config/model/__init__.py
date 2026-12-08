@@ -7,13 +7,23 @@ from config.model.facade import (
     LLMProviderKind,
     OpenAICompatibleModelConfig,
 )
+from config.model.persistence import (
+    ElasticsearchReadStoreConfig,
+    PersistenceConfig,
+    ReadStoreConfig,
+    ReadStoreKind,
+)
 
 __all__ = [
     "A2AFacadeConfig",
     "AppConfig",
+    "ElasticsearchReadStoreConfig",
     "FacadeConfig",
     "FacadeKind",
     "LLMConfig",
     "LLMProviderKind",
     "OpenAICompatibleModelConfig",
+    "PersistenceConfig",
+    "ReadStoreConfig",
+    "ReadStoreKind",
 ]
