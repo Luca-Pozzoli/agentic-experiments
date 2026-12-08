@@ -1,0 +1,27 @@
+[project]
+name = "catalog-entrypoint"
+version = "0.1.0"
+description = "Entrypoint package for catalog context"
+requires-python = ">=3.15"
+dependencies = [
+    "catalog-core",
+    "catalog-facade",
+    "langchain-core",
+    "pydantic",
+    "returns",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+catalog-core = { workspace = true }
+catalog-facade = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "hypothesis",
+    "pytest",
+    "pytest-asyncio",
+]

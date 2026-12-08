@@ -7,6 +7,7 @@ members = [
     "agentic-experiments",
     "catalog-core",
     "catalog-data-access",
+    "catalog-entrypoint",
     "catalog-facade",
     "config",
 ]
@@ -44,6 +45,7 @@ dependencies = [
     { name = "a2a-sdk", extra = ["fastapi"] },
     { name = "catalog-core" },
     { name = "catalog-data-access" },
+    { name = "catalog-entrypoint" },
     { name = "catalog-facade" },
     { name = "config" },
     { name = "dependency-injector" },
@@ -72,6 +74,7 @@ requires-dist = [
     { name = "a2a-sdk", extras = ["fastapi"], specifier = "~=1.4.0" },
     { name = "catalog-core", editable = "packages/catalog/core" },
     { name = "catalog-data-access", editable = "packages/catalog/data-access" },
+    { name = "catalog-entrypoint", editable = "packages/catalog/entrypoint" },
     { name = "catalog-facade", editable = "packages/catalog/facade" },
     { name = "config", editable = "packages/shared/config" },
     { name = "dependency-injector", specifier = "~=4.49.1" },
@@ -248,6 +251,41 @@ dev = [
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "testcontainers", extras = ["elasticsearch"] },
+]
+
+[[package]]
+name = "catalog-entrypoint"
+version = "0.1.0"
+source = { editable = "packages/catalog/entrypoint" }
+dependencies = [
+    { name = "catalog-core" },
+    { name = "catalog-facade" },
+    { name = "langchain-core" },
+    { name = "pydantic" },
+    { name = "returns" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "hypothesis" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "catalog-core", editable = "packages/catalog/core" },
+    { name = "catalog-facade", editable = "packages/catalog/facade" },
+    { name = "langchain-core" },
+    { name = "pydantic" },
+    { name = "returns" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "hypothesis" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
 ]
 
 [[package]]

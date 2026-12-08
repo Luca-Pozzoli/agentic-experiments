@@ -7,6 +7,7 @@ dependencies = [
     "a2a-sdk[fastapi]~=1.4.0",
     "catalog-core",
     "catalog-data-access",
+    "catalog-entrypoint",
     "catalog-facade",
     "config",
     "dependency-injector~=4.49.1",
@@ -22,14 +23,16 @@ dependencies = [
 [tool.uv.workspace]
 members = [
     "packages/catalog/core",
+    "packages/catalog/data-access",
+    "packages/catalog/entrypoint",
     "packages/catalog/facade",
     "packages/shared/config",
-    "packages/catalog/data-access",
 ]
 
 [tool.uv.sources]
 catalog-core = { workspace = true }
 catalog-data-access = { workspace = true }
+catalog-entrypoint = { workspace = true }
 catalog-facade = { workspace = true }
 config = { workspace = true }
 

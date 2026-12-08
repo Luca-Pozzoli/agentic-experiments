@@ -1,5 +1,8 @@
 from catalog_facade.board_game.search import (
+    DEFAULT_SEARCH_LIMIT,
     MAXIMUM_SEARCH_LIMIT,
+    MINIMUM_PLAYERS_FILTER,
+    MINIMUM_SEARCH_LIMIT,
     BoardGameReadModel,
     BoardGamesReader,
     SearchBoardGamesHandler,
@@ -7,7 +10,10 @@ from catalog_facade.board_game.search import (
 )
 
 __all__ = [
+    "DEFAULT_SEARCH_LIMIT",
     "MAXIMUM_SEARCH_LIMIT",
+    "MINIMUM_PLAYERS_FILTER",
+    "MINIMUM_SEARCH_LIMIT",
     "BoardGameReadModel",
     "BoardGamesReader",
     "SearchBoardGamesHandler",
