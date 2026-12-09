@@ -232,11 +232,14 @@ source = { editable = "packages/catalog/data-access" }
 dependencies = [
     { name = "catalog-core" },
     { name = "catalog-facade" },
+    { name = "elasticsearch", extra = ["async"] },
+    { name = "returns" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "hypothesis" },
+    { name = "pydantic" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "testcontainers" },
@@ -246,11 +249,14 @@ dev = [
 requires-dist = [
     { name = "catalog-core", editable = "packages/catalog/core" },
     { name = "catalog-facade", editable = "packages/catalog/facade" },
+    { name = "elasticsearch", extras = ["async"] },
+    { name = "returns" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "hypothesis" },
+    { name = "pydantic" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "testcontainers", extras = ["elasticsearch"] },

@@ -6,6 +6,8 @@ requires-python = ">=3.15"
 dependencies = [
     "catalog-core",
     "catalog-facade",
+    "elasticsearch[async]",
+    "returns",
 ]
 
 [build-system]
@@ -19,6 +21,7 @@ catalog-facade = { workspace = true }
 [dependency-groups]
 dev = [
     "hypothesis",
+    "pydantic",
     "pytest",
     "pytest-asyncio",
     "testcontainers[elasticsearch]",
