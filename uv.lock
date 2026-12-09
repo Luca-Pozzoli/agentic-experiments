@@ -9,6 +9,7 @@ members = [
     "catalog-data-access",
     "catalog-entrypoint",
     "catalog-facade",
+    "catalog-registry",
     "config",
 ]
 
@@ -47,6 +48,7 @@ dependencies = [
     { name = "catalog-data-access" },
     { name = "catalog-entrypoint" },
     { name = "catalog-facade" },
+    { name = "catalog-registry" },
     { name = "config" },
     { name = "dependency-injector" },
     { name = "elasticsearch", extra = ["async"] },
@@ -76,6 +78,7 @@ requires-dist = [
     { name = "catalog-data-access", editable = "packages/catalog/data-access" },
     { name = "catalog-entrypoint", editable = "packages/catalog/entrypoint" },
     { name = "catalog-facade", editable = "packages/catalog/facade" },
+    { name = "catalog-registry", editable = "packages/catalog/registry" },
     { name = "config", editable = "packages/shared/config" },
     { name = "dependency-injector", specifier = "~=4.49.1" },
     { name = "elasticsearch", extras = ["async"], specifier = "~=9.6.0" },
@@ -313,6 +316,45 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "hypothesis" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
+
+[[package]]
+name = "catalog-registry"
+version = "0.1.0"
+source = { editable = "packages/catalog/registry" }
+dependencies = [
+    { name = "catalog-data-access" },
+    { name = "catalog-entrypoint" },
+    { name = "catalog-facade" },
+    { name = "config" },
+    { name = "dependency-injector" },
+    { name = "elasticsearch", extra = ["async"] },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "hypothesis" },
+    { name = "pydantic" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "catalog-data-access", editable = "packages/catalog/data-access" },
+    { name = "catalog-entrypoint", editable = "packages/catalog/entrypoint" },
+    { name = "catalog-facade", editable = "packages/catalog/facade" },
+    { name = "config", editable = "packages/shared/config" },
+    { name = "dependency-injector" },
+    { name = "elasticsearch", extras = ["async"] },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "hypothesis" },
+    { name = "pydantic" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
 ]

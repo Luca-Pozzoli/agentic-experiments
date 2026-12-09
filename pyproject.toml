@@ -9,6 +9,7 @@ dependencies = [
     "catalog-data-access",
     "catalog-entrypoint",
     "catalog-facade",
+    "catalog-registry",
     "config",
     "dependency-injector~=4.49.1",
     "elasticsearch[async]~=9.6.0",
@@ -26,6 +27,7 @@ members = [
     "packages/catalog/data-access",
     "packages/catalog/entrypoint",
     "packages/catalog/facade",
+    "packages/catalog/registry",
     "packages/shared/config",
 ]
 
@@ -34,6 +36,7 @@ catalog-core = { workspace = true }
 catalog-data-access = { workspace = true }
 catalog-entrypoint = { workspace = true }
 catalog-facade = { workspace = true }
+catalog-registry = { workspace = true }
 config = { workspace = true }
 
 [project.scripts]
