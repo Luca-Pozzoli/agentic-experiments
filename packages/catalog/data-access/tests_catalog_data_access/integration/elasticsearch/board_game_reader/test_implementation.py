@@ -15,7 +15,7 @@ from elasticsearch import AsyncElasticsearch
 from hypothesis import HealthCheck, given, settings
 from pydantic import AnyHttpUrl
 
-from tests.integration.elasticsearch.board_game_reader.strategy import (
+from tests_catalog_data_access.integration.elasticsearch.board_game_reader.strategy import (
     random_board_game_document_list,
     random_incomplete_board_game_document,
 )

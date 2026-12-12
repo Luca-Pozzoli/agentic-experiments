@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator, Callable, Iterator
+from collections.abc import AsyncGenerator, Awaitable, Callable, Iterator
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 
 import pytest
@@ -14,14 +14,16 @@ type CatalogInversionOfControlFactory = Callable[
 @asynccontextmanager
 async def _register_catalog_inversion_of_control(
     read_store_config: ReadStoreConfig,
-) -> AsyncIterator[CatalogInversionOfControl]:
+) -> AsyncGenerator[CatalogInversionOfControl]:
     inversion_of_control: CatalogInversionOfControl = CatalogInversionOfControl(
         read_store_config=read_store_config
     )
     try:
         yield inversion_of_control
     finally:
-        await inversion_of_control.shutdown_resources()
+        shutdown: Awaitable[None] | None = inversion_of_control.shutdown_resources()
+        if shutdown is not None:
+            await shutdown
 
 
 @pytest.fixture(scope="session")

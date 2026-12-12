@@ -1,5 +1,5 @@
 import asyncio
-from collections.abc import Sequence
+from collections.abc import Awaitable, Sequence
 
 from agentic_experiments.composition_root import CompositionRoot
 from agentic_experiments.facade import expose_facade
@@ -24,7 +24,9 @@ async def _retrieve_activated_composition_root(
 ) -> CompositionRoot:
     composition_root: CompositionRoot = CompositionRoot()
     composition_root.config_context.override(config_context)
-    await composition_root.init_resources()
+    initialization: Awaitable[None] | None = composition_root.init_resources()
+    if initialization is not None:
+        await initialization
     return composition_root
 
 
@@ -37,7 +39,9 @@ async def _retrieve_context_skills(root: CompositionRoot) -> tuple[ContextSkill,
 
 
 async def _shutdown_composition_root(root: CompositionRoot) -> None:
-    await root.shutdown_resources()
+    shutdown: Awaitable[None] | None = root.shutdown_resources()
+    if shutdown is not None:
+        await shutdown
 
 
 async def _run(facade_config: FacadeConfig, skills: Sequence[ContextSkill]) -> None:

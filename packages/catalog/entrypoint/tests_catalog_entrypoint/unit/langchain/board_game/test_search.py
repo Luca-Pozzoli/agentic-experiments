@@ -14,7 +14,7 @@ from langchain_core.messages.tool import tool_call
 from langchain_core.tools import BaseTool
 from returns.result import Failure, Result, Success
 
-from tests.unit.langchain.board_game.strategy import (
+from tests_catalog_entrypoint.unit.langchain.board_game.strategy import (
     async_pbt_settings,
     random_board_game_read_models,
     random_valid_arguments,

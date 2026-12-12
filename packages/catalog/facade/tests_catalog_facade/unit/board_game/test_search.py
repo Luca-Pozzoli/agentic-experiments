@@ -8,8 +8,8 @@ from catalog_facade import (
 from hypothesis import given, strategies
 from returns.result import Failure, Result, Success
 
-from tests.unit.board_game.conftest import FakeBoardGamesSearcher
-from tests.unit.board_game.strategy import (
+from tests_catalog_facade.unit.board_game.conftest import FakeBoardGamesSearcher
+from tests_catalog_facade.unit.board_game.strategy import (
     async_pbt_settings,
     random_board_game_read_models,
     random_non_positive_players,

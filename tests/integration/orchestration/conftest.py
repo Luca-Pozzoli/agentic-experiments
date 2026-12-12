@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator, Callable, Iterator
+from collections.abc import AsyncGenerator, Awaitable, Callable, Iterator
 from contextlib import AbstractAsyncContextManager, asynccontextmanager
 
 import pytest
@@ -40,15 +40,19 @@ def env_vars_setup_fixture(monkeypatch: MonkeyPatch) -> Iterator[None]:
 
 
 @asynccontextmanager
-async def _activate_composition_root() -> AsyncIterator[CompositionRoot]:
+async def _activate_composition_root() -> AsyncGenerator[CompositionRoot]:
     root: CompositionRoot = CompositionRoot()
     root.config_context.override(provider=EnvConfigContext)
-    await root.init_resources()
+    initialization: Awaitable[None] | None = root.init_resources()
+    if initialization is not None:
+        await initialization
     root.apply_container_providers_overridings()
     try:
         yield root
     finally:
-        await root.shutdown_resources()
+        shutdown: Awaitable[None] | None = root.shutdown_resources()
+        if shutdown is not None:
+            await shutdown
 
 
 @pytest.fixture

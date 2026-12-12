@@ -3,8 +3,8 @@ from catalog_entrypoint.langchain.skill import CatalogSkill
 from hypothesis import given
 
 from config import ElasticsearchReadStoreConfig
-from tests.unit.conftest import CatalogInversionOfControlFactory
-from tests.unit.strategy import (
+from tests_catalog_registry.unit.conftest import CatalogInversionOfControlFactory
+from tests_catalog_registry.unit.strategy import (
     async_pbt_settings,
     random_elasticsearch_read_store_config,
 )
@@ -20,6 +20,6 @@ async def test_given_elasticsearch_read_store_when_resolving_skill_then_expect_c
     async with catalog_inversion_of_control_factory_fixture(
         read_store_config
     ) as inversion_of_control:
-        skill: CatalogSkill = await inversion_of_control.skill()
+        skill: CatalogSkill = await inversion_of_control.skill.async_()
 
     assert isinstance(skill, CatalogSkill)
