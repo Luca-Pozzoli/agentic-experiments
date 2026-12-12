@@ -23,10 +23,18 @@ from config import A2AFacadeConfig
 async def expose_a2a_facade(
     a2a_config: A2AFacadeConfig, skills: Sequence[ContextSkill]
 ) -> None:
-    tools: list[BaseTool] = [tool for skill in skills for tool in skill.tools]
-    agent_executor = build_executor(get_compiled_graph(a2a_config.llm, tools))
-    card = _build_orchestrator_card(str(a2a_config.public_url), skills)
-    asgi_app = _build_asgi_app(agent_executor, card)
+    agent_executor: AgentExecutor = build_executor(
+        get_compiled_graph(a2a_config.llm, _collect_tools(skills))
+    )
+    card: AgentCard = _build_orchestrator_card(str(a2a_config.public_url), skills)
+    await _serve(_build_asgi_app(agent_executor, card), a2a_config)
+
+
+def _collect_tools(skills: Sequence[ContextSkill]) -> list[BaseTool]:
+    return [tool for skill in skills for tool in skill.tools]
+
+
+async def _serve(asgi_app: Starlette, a2a_config: A2AFacadeConfig) -> None:
     server: uvicorn.Server = uvicorn.Server(
         uvicorn.Config(asgi_app, host=str(a2a_config.host), port=a2a_config.port)
     )

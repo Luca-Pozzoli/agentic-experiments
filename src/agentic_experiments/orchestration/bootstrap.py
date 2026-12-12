@@ -14,10 +14,9 @@ def start_app(config_context: ConfigContext) -> None:
 async def _start_app(config_context: ConfigContext) -> None:
     root: CompositionRoot = await _retrieve_activated_composition_root(config_context)
     try:
-        skills: tuple[ContextSkill, ...] = await root.context_skills.async_()
-        await _run(root.config_container().app_config().facade, skills)
+        await _run(_retrieve_facade_config(root), await _retrieve_context_skills(root))
     finally:
-        await root.shutdown_resources()
+        await _shutdown_composition_root(root)
 
 
 async def _retrieve_activated_composition_root(
@@ -27,6 +26,18 @@ async def _retrieve_activated_composition_root(
     composition_root.config_context.override(config_context)
     await composition_root.init_resources()
     return composition_root
+
+
+def _retrieve_facade_config(root: CompositionRoot) -> FacadeConfig:
+    return root.config_container().app_config().facade
+
+
+async def _retrieve_context_skills(root: CompositionRoot) -> tuple[ContextSkill, ...]:
+    return await root.context_skills.async_()
+
+
+async def _shutdown_composition_root(root: CompositionRoot) -> None:
+    await root.shutdown_resources()
 
 
 async def _run(facade_config: FacadeConfig, skills: Sequence[ContextSkill]) -> None:
