@@ -1,10 +1,13 @@
-from typing import NoReturn
+from collections.abc import Sequence
 
 from agentic_experiments.facade.a2a import expose_a2a_facade
+from agentic_experiments.facade.skill import ContextSkill
 from config import FacadeConfig, FacadeKind
 
 
-def expose_facade(facade_config: FacadeConfig) -> NoReturn:
+async def expose_facade(
+    facade_config: FacadeConfig, skills: Sequence[ContextSkill]
+) -> None:
     match facade_config.kind:
         case FacadeKind.A2A:
-            expose_a2a_facade(facade_config)
+            await expose_a2a_facade(facade_config, skills)
