@@ -94,6 +94,7 @@ def _create_test_data_strategy_for_facade_config(
                             "kind": strategies.just(FacadeKind.A2A),
                             "host": strategies.ip_addresses(),
                             "port": strategies.integers(min_value=1, max_value=65535),
+                            "public_url": urls(),
                             "llm": strategies.fixed_dictionaries(
                                 {
                                     "kind": strategies.just(

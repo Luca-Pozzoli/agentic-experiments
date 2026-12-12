@@ -96,6 +96,7 @@ An example of a `.env` file is the one below
 APP_FACADE__KIND=a2a
 APP_FACADE__HOST=127.0.0.1
 APP_FACADE__PORT=8080
+APP_FACADE__PUBLIC_URL=http://localhost:8080
 APP_FACADE__LLM__KIND=openai-compatible
 APP_FACADE__LLM__MODEL=<model_name>
 APP_FACADE__LLM__URL=http://localhost:11434/v1
