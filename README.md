@@ -104,6 +104,10 @@ APP_FACADE__LLM__KIND=openai-compatible
 APP_FACADE__LLM__MODEL=<model_name>
 APP_FACADE__LLM__URL=http://localhost:11434/v1
 APP_FACADE__LLM__API_KEY=EMPTY
+APP_PERSISTENCE__READ_STORE__KIND=elasticsearch
+APP_PERSISTENCE__READ_STORE__URL=http://localhost:9200
+APP_PERSISTENCE__READ_STORE__USERNAME=elastic
+APP_PERSISTENCE__READ_STORE__PASSWORD=<elastic_password>
 ```
 
 please notice the `APP_` variable prefix and the `__` nested limited separator.
@@ -112,5 +116,15 @@ Environment variables have the same names of their `.env` counterpart
 
 ### External services
 
-Inside the project there is a [docker-compose.yml](https://docs.docker.com/reference/compose-file/) file which
-contains containerized versions of external dependencies (such as [Ollama](https://ollama.com/) for local inference).
+Inside the `local-development` folder there is a [docker-compose.yml](https://docs.docker.com/reference/compose-file/)
+file which contains containerized versions of external dependencies:
+- [Ollama](https://ollama.com/) for local inference
+- [Elasticsearch](https://www.elastic.co/elasticsearch) as read store
+
+The compose file requires the `ELASTIC_PASSWORD` variable, which can be set inside a `.env` file in the same folder:
+
+```
+ELASTIC_PASSWORD=<elastic_password>
+```
+
+The same password must be used for `APP_PERSISTENCE__READ_STORE__PASSWORD` in the application config.
