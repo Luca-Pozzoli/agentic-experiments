@@ -1,4 +1,5 @@
 from collections.abc import Sequence
+from typing import NoReturn
 
 import uvicorn
 from a2a.server.agent_execution import AgentExecutor
@@ -22,7 +23,7 @@ from config import A2AFacadeConfig
 
 async def expose_a2a_facade(
     a2a_config: A2AFacadeConfig, skills: Sequence[ContextSkill]
-) -> None:
+) -> NoReturn:
     agent_executor: AgentExecutor = build_executor(
         get_compiled_graph(a2a_config.llm, _collect_tools(skills))
     )
@@ -30,11 +31,7 @@ async def expose_a2a_facade(
     await _serve(_build_asgi_app(agent_executor, card), a2a_config)
 
 
-def _collect_tools(skills: Sequence[ContextSkill]) -> list[BaseTool]:
-    return [tool for skill in skills for tool in skill.tools]
-
-
-async def _serve(asgi_app: Starlette, a2a_config: A2AFacadeConfig) -> None:
+async def _serve(asgi_app: Starlette, a2a_config: A2AFacadeConfig) -> NoReturn:  # ty: ignore[invalid-implicit-return]
     server: uvicorn.Server = uvicorn.Server(
         uvicorn.Config(asgi_app, host=str(a2a_config.host), port=a2a_config.port)
     )
@@ -89,6 +86,10 @@ def _to_agent_skill(skill: ContextSkill) -> AgentSkill:
         input_modes=["text/plain"],
         output_modes=["text/plain"],
     )
+
+
+def _collect_tools(skills: Sequence[ContextSkill]) -> list[BaseTool]:
+    return [tool for skill in skills for tool in skill.tools]
 
 
 def _build_request_handler(
