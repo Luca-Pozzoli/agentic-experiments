@@ -1,0 +1,31 @@
+[project]
+name = "catalog-registry"
+version = "0.1.0"
+description = "Registry package for catalog context"
+requires-python = ">=3.15"
+dependencies = [
+    "catalog-data-access",
+    "catalog-entrypoint",
+    "catalog-facade",
+    "config",
+    "dependency-injector",
+    "elasticsearch[async]",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+catalog-data-access = { workspace = true }
+catalog-entrypoint = { workspace = true }
+catalog-facade = { workspace = true }
+config = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "hypothesis",
+    "pydantic",
+    "pytest",
+    "pytest-asyncio",
+]

@@ -1,7 +1,7 @@
 from enum import StrEnum, unique
 from typing import Annotated, Literal
 
-from pydantic import Field, IPvAnyAddress
+from pydantic import AnyHttpUrl, Field, IPvAnyAddress
 from pydantic_settings import BaseSettings
 
 from config.model.facade.llm import LLMConfig
@@ -18,6 +18,7 @@ class A2AFacadeConfig(BaseSettings):
     kind: Literal[FacadeKind.A2A]
     host: IPvAnyAddress
     port: NetworkPort
+    public_url: AnyHttpUrl
     llm: LLMConfig
 
 

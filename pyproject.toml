@@ -4,40 +4,57 @@ version = "0.1.0"
 description = "Showcase project for agentic workflows"
 requires-python = ">=3.15"
 dependencies = [
-    "a2a-sdk[fastapi]~=1.3.1",
+    "a2a-sdk[fastapi]~=1.4.1",
+    "catalog-core",
+    "catalog-data-access",
+    "catalog-entrypoint",
+    "catalog-facade",
+    "catalog-registry",
     "config",
     "dependency-injector~=4.49.1",
-    "langchain-openai~=1.8.5",
-    "langgraph~=1.2.24",
-    "pydantic-settings~=2.16.3",
-    "returns~=0.30.0",
-    "typer~=0.29.2",
-    "uvicorn~=0.54.0",
+    "elasticsearch[async]~=9.6.2",
+    "langchain-openai~=1.8.11",
+    "langgraph~=1.3.6",
+    "pydantic-settings~=2.16.4",
+    "returns~=0.31.0",
+    "typer~=0.30.1",
+    "uvicorn~=0.58.0",
 ]
 
 [tool.uv.workspace]
 members = [
+    "packages/catalog/core",
+    "packages/catalog/data-access",
+    "packages/catalog/entrypoint",
+    "packages/catalog/facade",
+    "packages/catalog/registry",
     "packages/shared/config",
 ]
 
 [tool.uv.sources]
+catalog-core = { workspace = true }
+catalog-data-access = { workspace = true }
+catalog-entrypoint = { workspace = true }
+catalog-facade = { workspace = true }
+catalog-registry = { workspace = true }
 config = { workspace = true }
 
 [project.scripts]
 start = "agentic_experiments:main.cli"
 
 [build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "hypothesis~=6.170.17",
+    "hypothesis~=6.179.0",
     "poethepoet~=0.49.0",
     "pytest~=9.2.0",
     "pytest-asyncio~=1.5.0",
-    "ruff~=0.17.6",
-    "ty~=0.0.107",
+    "ruff~=0.17.8",
+    "testcontainers[elasticsearch]~=4.16.0",
+    "ty~=1.5.0",
 ]
 
 [tool.poe]

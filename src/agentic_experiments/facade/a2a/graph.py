@@ -1,29 +1,42 @@
+from collections.abc import Sequence
 from typing import Any
 
-from langchain_core.language_models import BaseChatModel
+from langchain_core.language_models import LanguageModelInput
+from langchain_core.messages import BaseMessage
+from langchain_core.runnables import Runnable
+from langchain_core.tools import BaseTool
 from langchain_openai.chat_models.base import BaseChatOpenAI, ChatOpenAI
-from langgraph.constants import END, START
+from langgraph.constants import START
 from langgraph.graph import MessagesState
 from langgraph.graph.state import CompiledStateGraph, StateGraph
+from langgraph.prebuilt import ToolNode, tools_condition
 
 from config import LLMConfig, LLMProviderKind, OpenAICompatibleModelConfig
 
 
-def build_graph(model: BaseChatModel) -> CompiledStateGraph:
+def build_graph(
+    model: Runnable[LanguageModelInput, BaseMessage], tools: Sequence[BaseTool]
+) -> CompiledStateGraph:
     async def call_model(state: MessagesState) -> dict[str, Any]:
         return {"messages": [await model.ainvoke(state["messages"])]}
 
     builder: StateGraph = StateGraph(MessagesState)  # ty: ignore[invalid-argument-type]
     builder.add_node("model", call_model)
+    builder.add_node("tools", ToolNode(tools))
     builder.add_edge(START, "model")
-    builder.add_edge("model", END)
+    builder.add_conditional_edges("model", tools_condition)
+    builder.add_edge("tools", "model")
     return builder.compile()
 
 
-def get_compiled_graph(llm_config: LLMConfig) -> CompiledStateGraph:
+def get_compiled_graph(
+    llm_config: LLMConfig, tools: Sequence[BaseTool]
+) -> CompiledStateGraph:
     match llm_config.kind:
         case LLMProviderKind.OpenAICompatible:
-            return build_graph(_build_openai_compatible_model(llm_config))
+            return build_graph(
+                _build_openai_compatible_model(llm_config).bind_tools(tools), tools
+            )
 
 
 def _build_openai_compatible_model(

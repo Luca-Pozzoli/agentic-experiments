@@ -1,5 +1,6 @@
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from functools import partial
 
 import pytest
 from a2a.server.events import Event, EventQueue
@@ -30,7 +31,7 @@ class SimpleQueue(EventQueue):
 
 @pytest.fixture(scope="session")
 def graph_factory_fixture() -> Iterator[Callable[[BaseChatModel], CompiledStateGraph]]:
-    yield build_graph
+    yield partial(build_graph, tools=())
 
 
 @pytest.fixture(scope="session")

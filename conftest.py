@@ -1,6 +1,10 @@
 from pathlib import Path
+from typing import Final
 
 import pytest
+
+ROOT_TESTS_FOLDER: Final[str] = "tests"
+PACKAGE_TESTS_FOLDER_PREFIX: Final[str] = "tests_"
 
 FOLDER_MARKERS: dict[str, str] = {
     "unit": "marks tests as unit tests",
@@ -17,7 +21,11 @@ def pytest_collection_modifyitems(items: list[pytest.Function]) -> None:
     for item in items:
         test_path: Path = Path(item.fspath)
         path_parts: tuple[str, ...] = test_path.parts
-        tests_index: int = path_parts.index("tests")
+        tests_index: int = next(
+            index
+            for index, part in enumerate(path_parts)
+            if part == ROOT_TESTS_FOLDER or part.startswith(PACKAGE_TESTS_FOLDER_PREFIX)
+        )
         marker_subfolder: str = path_parts[tests_index + 1]
 
         match marker_subfolder:

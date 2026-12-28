@@ -25,13 +25,17 @@ SINGLE_WORD_STRATEGY: Final[SearchStrategy[str]] = strategies.text(
 @strategies.composite
 def random_invalid_message(draw: DrawFn) -> InvalidTextMessage:
     return draw(
-        strategies.just(None),
-        strategies.text(
-            alphabet=strategies.one_of(
-                strategies.characters(categories=["Zs"]),
-                strategies.sampled_from("\t\n\r\x0b\x0c"),
-            )
-        ),
+        strategies.one_of(
+            strategies.just(None),
+            strategies.text(
+                alphabet=strategies.one_of(
+                    [
+                        strategies.characters(categories=["Zs"]),
+                        strategies.sampled_from("\t\n\r\x0b\x0c"),
+                    ]
+                )
+            ),
+        )
     )
 
 

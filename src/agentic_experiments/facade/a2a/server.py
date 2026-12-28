@@ -1,4 +1,4 @@
-from typing import NoReturn
+from collections.abc import Sequence
 
 import uvicorn
 from a2a.server.agent_execution import AgentExecutor
@@ -11,18 +11,34 @@ from a2a.server.routes import (
 from a2a.server.tasks import InMemoryTaskStore
 from a2a.types import AgentCapabilities, AgentCard, AgentInterface, AgentSkill
 from fastapi import FastAPI
+from langchain_core.tools import BaseTool
 from starlette.applications import Starlette
 
 from agentic_experiments.facade.a2a.executor import build_executor
 from agentic_experiments.facade.a2a.graph import get_compiled_graph
+from agentic_experiments.facade.skill import ContextSkill
 from config import A2AFacadeConfig
 
 
-def expose_a2a_facade(a2a_config: A2AFacadeConfig) -> NoReturn:  # ty: ignore[invalid-implicit-return]
-    agent_executor = build_executor(get_compiled_graph(a2a_config.llm))
-    card = _build_orchestrator_card(f"http://{a2a_config.host}:{a2a_config.port}")
-    asgi_app = _build_asgi_app(agent_executor, card)
-    uvicorn.run(asgi_app, host=str(a2a_config.host), port=a2a_config.port)
+async def expose_a2a_facade(
+    a2a_config: A2AFacadeConfig, skills: Sequence[ContextSkill]
+) -> None:
+    agent_executor: AgentExecutor = build_executor(
+        get_compiled_graph(a2a_config.llm, _collect_tools(skills))
+    )
+    card: AgentCard = _build_orchestrator_card(str(a2a_config.public_url), skills)
+    await _serve(_build_asgi_app(agent_executor, card), a2a_config)
+
+
+def _collect_tools(skills: Sequence[ContextSkill]) -> list[BaseTool]:
+    return [tool for skill in skills for tool in skill.tools]
+
+
+async def _serve(asgi_app: Starlette, a2a_config: A2AFacadeConfig) -> None:
+    server: uvicorn.Server = uvicorn.Server(
+        uvicorn.Config(asgi_app, host=str(a2a_config.host), port=a2a_config.port)
+    )
+    await server.serve()
 
 
 def _build_asgi_app(agent_executor: AgentExecutor, card: AgentCard) -> Starlette:
@@ -35,7 +51,9 @@ def _build_asgi_app(agent_executor: AgentExecutor, card: AgentCard) -> Starlette
     return app
 
 
-def _build_orchestrator_card(base_url: str) -> AgentCard:
+def _build_orchestrator_card(
+    base_url: str, skills: Sequence[ContextSkill]
+) -> AgentCard:
     return AgentCard(
         name="Orchestrator",
         description="Application orchestrator",
@@ -56,8 +74,20 @@ def _build_orchestrator_card(base_url: str) -> AgentCard:
                 tags=["chat"],
                 input_modes=["text/plain"],
                 output_modes=["text/plain"],
-            )
+            ),
+            *(_to_agent_skill(skill) for skill in skills),
         ],
+    )
+
+
+def _to_agent_skill(skill: ContextSkill) -> AgentSkill:
+    return AgentSkill(
+        id=skill.id,
+        name=skill.name,
+        description=skill.description,
+        tags=list(skill.tags),
+        input_modes=["text/plain"],
+        output_modes=["text/plain"],
     )
 
 

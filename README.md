@@ -15,6 +15,25 @@ The [virtual environment](https://docs.python.org/3/library/venv.html) can be ma
 
 - [PyCharm venv setup](https://www.jetbrains.com/help/pycharm/creating-virtual-environment.html)
 
+# Workspace
+
+This project is managed as an [uv workspace](https://docs.astral.sh/uv/concepts/projects/workspaces/).
+
+More specifically:
+- the `src` acts as a `composition root` for the whole project.
+- each `bounded context` is contained in the corresponding folder under the `packages` one, split into `facade`, `core` and `data-access`.
+- each package containing reusable logic is placed inside the corresponding folder under the `packages/shared` path.
+
+In order to add a new package, the following command can be used
+```
+uv init --lib <path-to-package-subfolder> --name <package-name>
+```
+
+In order to add a package among the dependencies of another one, the following command can be used
+```
+uv add --package <target-package> <dependency-package>
+```
+
 ### Project scripts
 
 Scripts, such as code quality tools, are managed with `poethepoet`, whose scripts are defined inside the
@@ -37,7 +56,10 @@ uv run poe format --check
 
 At the time of writing, the tests are run using the [pytest framework](https://docs.pytest.org/en/stable/)
 
-Each package has its own `tests` folder which is further divided into test categories (e.g. `unit` and `integration`).
+Each package has its own tests folder which is further divided into test categories (e.g. `unit` and `integration`).
+The root project uses `tests`, while each workspace package uses a uniquely named `tests_<context>_<package>` folder (e.g. `packages/catalog/registry/tests_catalog_registry`).
+This is done in order to avoid issues when defining the same module in different `tests` folder and importing code from them (at the time of writing `pytest` does not support the concept of `workspace`).
+
 Tests groups can be executed using the corresponding [code quality command](#project-scripts), for example
 
 ```
@@ -77,10 +99,15 @@ An example of a `.env` file is the one below
 APP_FACADE__KIND=a2a
 APP_FACADE__HOST=127.0.0.1
 APP_FACADE__PORT=8080
+APP_FACADE__PUBLIC_URL=http://localhost:8080
 APP_FACADE__LLM__KIND=openai-compatible
 APP_FACADE__LLM__MODEL=<model_name>
 APP_FACADE__LLM__URL=http://localhost:11434/v1
 APP_FACADE__LLM__API_KEY=EMPTY
+APP_PERSISTENCE__READ_STORE__KIND=elasticsearch
+APP_PERSISTENCE__READ_STORE__URL=http://localhost:9200
+APP_PERSISTENCE__READ_STORE__USERNAME=elastic
+APP_PERSISTENCE__READ_STORE__PASSWORD=<elastic_password>
 ```
 
 please notice the `APP_` variable prefix and the `__` nested limited separator.
@@ -89,5 +116,15 @@ Environment variables have the same names of their `.env` counterpart
 
 ### External services
 
-Inside the project there is a [docker-compose.yml](https://docs.docker.com/reference/compose-file/) file which
-contains containerized versions of external dependencies (such as [Ollama](https://ollama.com/) for local inference).
+Inside the `local-development` folder there is a [docker-compose.yml](https://docs.docker.com/reference/compose-file/)
+file which contains containerized versions of external dependencies:
+- [Ollama](https://ollama.com/) for local inference
+- [Elasticsearch](https://www.elastic.co/elasticsearch) as read store
+
+The compose file requires the `ELASTIC_PASSWORD` variable, which can be set inside a `.env` file in the same folder:
+
+```
+ELASTIC_PASSWORD=<elastic_password>
+```
+
+The same password must be used for `APP_PERSISTENCE__READ_STORE__PASSWORD` in the application config.
