@@ -27,5 +27,7 @@ def random_elasticsearch_read_store_config(
         kind=ReadStoreKind.Elasticsearch,
         url=AnyHttpUrl(f"http://{host}:{port}"),
         username=draw(SINGLE_WORD_STRATEGY),
-        password=SecretStr(draw(strategies.text())),
+        password=SecretStr(
+            draw(strategies.text(alphabet=strategies.characters(codec="ascii")))
+        ),
     )

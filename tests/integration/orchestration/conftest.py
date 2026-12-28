@@ -19,7 +19,7 @@ def env_vars_setup_fixture(monkeypatch: MonkeyPatch) -> Iterator[None]:
                 "public_url": "http://127.0.0.1:8080",
                 "llm": {
                     "kind": LLMProviderKind.OpenAICompatible,
-                    "api_token": "EMPTY",
+                    "api_key": "EMPTY",
                     "url": "http://127.0.0.1:11434/v1",
                     "model": "MODEL",
                 },
@@ -42,7 +42,7 @@ def env_vars_setup_fixture(monkeypatch: MonkeyPatch) -> Iterator[None]:
 @asynccontextmanager
 async def _activate_composition_root() -> AsyncGenerator[CompositionRoot]:
     root: CompositionRoot = CompositionRoot()
-    root.config_context.override(provider=EnvConfigContext)
+    root.config_context.override(provider=EnvConfigContext())
     initialization: Awaitable[None] | None = root.init_resources()
     if initialization is not None:
         await initialization
