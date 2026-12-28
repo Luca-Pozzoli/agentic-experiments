@@ -19,7 +19,7 @@ READINESS_POLL_INTERVAL_SECONDS: Final[float] = 1.0
 
 @pytest.fixture(scope="session")
 def elasticsearch_container_url_fixture() -> Iterator[AnyHttpUrl]:
-    image: str = "docker.elastic.co/elasticsearch/elasticsearch:9.5.7"
+    image: str = "docker.elastic.co/elasticsearch/elasticsearch:9.6.0"
     container: ElasticSearchContainer = ElasticSearchContainer(image)
     container.with_env("xpack.security.enabled", "true")
     container.with_env("xpack.security.http.ssl.enabled", "false")
