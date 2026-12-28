@@ -6,13 +6,8 @@ from catalog_facade import (
     BoardGameReadModel,
     SearchBoardGamesQuery,
 )
-from hypothesis import HealthCheck, settings, strategies
+from hypothesis import strategies
 from hypothesis.strategies import DrawFn, SearchStrategy
-
-async_pbt_settings = settings(
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
 
 MAXIMUM_PLAYERS_VALUE: Final[int] = 16
 MAXIMUM_READ_MODELS: Final[int] = 5

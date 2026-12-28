@@ -4,7 +4,7 @@ from pathlib import Path
 
 from config.creation import ConfigFactory, DotEnvConfigContext, EnvConfigContext
 from config.model import AppConfig, FacadeKind, LLMProviderKind, ReadStoreKind
-from hypothesis import HealthCheck, given, settings, strategies
+from hypothesis import given, strategies
 from hypothesis.provisional import urls
 from hypothesis.strategies import SearchStrategy
 
@@ -25,7 +25,6 @@ USERNAME_STRATEGY: SearchStrategy[str] = strategies.text(
 )
 
 
-@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(data=strategies.data())
 def test_given_correct_dotenv_file_when_loading_config_then_expect_correct_settings(
     data: strategies.DataObject,
@@ -52,7 +51,6 @@ def test_given_correct_dotenv_file_when_loading_config_then_expect_correct_setti
     )
 
 
-@settings(suppress_health_check=[HealthCheck.function_scoped_fixture])
 @given(data=strategies.data())
 def test_given_correct_env_vars_when_loading_config_then_expect_correct_settings(
     data: strategies.DataObject,

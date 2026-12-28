@@ -12,7 +12,7 @@ from catalog_data_access.elasticsearch.board_game_reader.implementation import (
 from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
 from catalog_facade import BoardGameReadModel, SearchBoardGamesQuery
 from elasticsearch import AsyncElasticsearch
-from hypothesis import HealthCheck, given, settings
+from hypothesis import given
 from pydantic import AnyHttpUrl
 
 from tests_catalog_data_access.integration.elasticsearch.board_game_reader.strategy import (
@@ -83,10 +83,6 @@ async def test_given_search_on_missing_index_when_retrieving_board_games_then_ex
 
 
 @pytest.mark.asyncio
-@settings(
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-    deadline=None,
-)
 @given(document=random_incomplete_board_game_document())
 async def test_given_search_with_incomplete_document_then_expect_record_mapping_failed(
     elasticsearch_client_fixture: AsyncElasticsearch,
@@ -105,10 +101,6 @@ async def test_given_search_with_incomplete_document_then_expect_record_mapping_
 
 
 @pytest.mark.asyncio
-@settings(
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-    deadline=None,
-)
 @given(documents=random_board_game_document_list())
 async def test_given_valid_documents_then_expect_first_read_models_sorted_by_name(
     elasticsearch_client_fixture: AsyncElasticsearch,

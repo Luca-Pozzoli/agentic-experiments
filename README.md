@@ -57,8 +57,11 @@ uv run poe format --check
 At the time of writing, the tests are run using the [pytest framework](https://docs.pytest.org/en/stable/)
 
 Each package has its own tests folder which is further divided into test categories (e.g. `unit` and `integration`).
+
 The root project uses `tests`, while each workspace package uses a uniquely named `tests_<context>_<package>` folder (e.g. `packages/catalog/registry/tests_catalog_registry`).
 This is done in order to avoid issues when defining the same module in different `tests` folder and importing code from them (at the time of writing `pytest` does not support the concept of `workspace`).
+
+[Hypothesis](https://hypothesis.works/) is used to handle property-based testing. Its configuration is defined inside the `conftest.py` file located in the root of the workspace. 
 
 Tests groups can be executed using the corresponding [code quality command](#project-scripts), for example
 

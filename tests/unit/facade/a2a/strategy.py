@@ -5,16 +5,11 @@ from a2a.helpers import new_text_message
 from a2a.server.agent_execution import RequestContext
 from a2a.server.context import ServerCallContext
 from a2a.types import Message, Role, SendMessageRequest
-from hypothesis import HealthCheck, settings, strategies
+from hypothesis import strategies
 from hypothesis.strategies import DrawFn, SearchStrategy
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
 
 type InvalidTextMessage = str | None
-
-async_pbt_settings = settings(
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
 
 WHITESPACE_CHARS: Final[str] = " \t\n\r\x0b\x0c"
 SINGLE_WORD_STRATEGY: Final[SearchStrategy[str]] = strategies.text(

@@ -15,7 +15,6 @@ from langchain_core.tools import BaseTool
 from returns.result import Failure, Result, Success
 
 from tests_catalog_entrypoint.unit.langchain.board_game.strategy import (
-    async_pbt_settings,
     random_board_game_read_models,
     random_valid_arguments,
 )
@@ -24,7 +23,6 @@ TOOL_CALL_ID: Final[str] = "tool-call-id"
 
 
 @pytest.mark.asyncio
-@async_pbt_settings
 @given(arguments=random_valid_arguments(), read_models=random_board_game_read_models())
 async def test_given_successful_reader_when_calling_search_tool_then_expect_read_models_as_json(
     search_tool_factory_fixture: Callable[
@@ -45,7 +43,6 @@ async def test_given_successful_reader_when_calling_search_tool_then_expect_read
 
 
 @pytest.mark.asyncio
-@async_pbt_settings
 @given(arguments=random_valid_arguments(), error=strategies.sampled_from(CatalogError))
 async def test_given_failing_reader_when_calling_search_tool_then_expect_error_message(
     search_tool_factory_fixture: Callable[
