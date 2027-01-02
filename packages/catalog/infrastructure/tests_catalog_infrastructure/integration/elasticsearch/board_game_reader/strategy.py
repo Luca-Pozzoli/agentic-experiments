@@ -1,7 +1,7 @@
 import string
 from typing import Any, Final
 
-from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
+from catalog_infrastructure.elasticsearch.board_game_reader.shared import BoardGameField
 from hypothesis import strategies
 from hypothesis.strategies import DrawFn, SearchStrategy
 

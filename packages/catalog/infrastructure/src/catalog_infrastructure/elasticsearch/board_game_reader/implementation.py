@@ -7,13 +7,13 @@ from elasticsearch import ApiError, AsyncElasticsearch, TransportError
 from returns.iterables import Fold
 from returns.result import Failure, Result, Success
 
-from catalog_data_access.elasticsearch.board_game_reader.document import (
+from catalog_infrastructure.elasticsearch.board_game_reader.document import (
     BoardGameDocument,
 )
-from catalog_data_access.elasticsearch.board_game_reader.request import (
+from catalog_infrastructure.elasticsearch.board_game_reader.request import (
     BoardGameSearchRequest,
 )
-from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
+from catalog_infrastructure.elasticsearch.board_game_reader.shared import BoardGameField
 
 BOARD_GAMES_INDEX: Final[str] = "board_games"
 

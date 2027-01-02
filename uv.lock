@@ -7,8 +7,8 @@ members = [
     "agentic-experiments",
     "catalog-application",
     "catalog-core",
-    "catalog-data-access",
     "catalog-entrypoint",
+    "catalog-infrastructure",
     "catalog-registry",
     "config",
 ]
@@ -46,8 +46,8 @@ dependencies = [
     { name = "a2a-sdk", extra = ["fastapi"] },
     { name = "catalog-application" },
     { name = "catalog-core" },
-    { name = "catalog-data-access" },
     { name = "catalog-entrypoint" },
+    { name = "catalog-infrastructure" },
     { name = "catalog-registry" },
     { name = "config" },
     { name = "dependency-injector" },
@@ -76,8 +76,8 @@ requires-dist = [
     { name = "a2a-sdk", extras = ["fastapi"], specifier = "~=1.4.1" },
     { name = "catalog-application", editable = "packages/catalog/application" },
     { name = "catalog-core", editable = "packages/catalog/core" },
-    { name = "catalog-data-access", editable = "packages/catalog/data-access" },
     { name = "catalog-entrypoint", editable = "packages/catalog/entrypoint" },
+    { name = "catalog-infrastructure", editable = "packages/catalog/infrastructure" },
     { name = "catalog-registry", editable = "packages/catalog/registry" },
     { name = "config", editable = "packages/shared/config" },
     { name = "dependency-injector", specifier = "~=4.49.1" },
@@ -255,43 +255,6 @@ version = "0.1.0"
 source = { editable = "packages/catalog/core" }
 
 [[package]]
-name = "catalog-data-access"
-version = "0.1.0"
-source = { editable = "packages/catalog/data-access" }
-dependencies = [
-    { name = "catalog-application" },
-    { name = "catalog-core" },
-    { name = "elasticsearch", extra = ["async"] },
-    { name = "returns" },
-]
-
-[package.dev-dependencies]
-dev = [
-    { name = "hypothesis" },
-    { name = "pydantic" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "testcontainers" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "catalog-application", editable = "packages/catalog/application" },
-    { name = "catalog-core", editable = "packages/catalog/core" },
-    { name = "elasticsearch", extras = ["async"] },
-    { name = "returns" },
-]
-
-[package.metadata.requires-dev]
-dev = [
-    { name = "hypothesis" },
-    { name = "pydantic" },
-    { name = "pytest" },
-    { name = "pytest-asyncio" },
-    { name = "testcontainers", extras = ["elasticsearch"] },
-]
-
-[[package]]
 name = "catalog-entrypoint"
 version = "0.1.0"
 source = { editable = "packages/catalog/entrypoint" }
@@ -327,13 +290,50 @@ dev = [
 ]
 
 [[package]]
+name = "catalog-infrastructure"
+version = "0.1.0"
+source = { editable = "packages/catalog/infrastructure" }
+dependencies = [
+    { name = "catalog-application" },
+    { name = "catalog-core" },
+    { name = "elasticsearch", extra = ["async"] },
+    { name = "returns" },
+]
+
+[package.dev-dependencies]
+dev = [
+    { name = "hypothesis" },
+    { name = "pydantic" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "testcontainers" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "catalog-application", editable = "packages/catalog/application" },
+    { name = "catalog-core", editable = "packages/catalog/core" },
+    { name = "elasticsearch", extras = ["async"] },
+    { name = "returns" },
+]
+
+[package.metadata.requires-dev]
+dev = [
+    { name = "hypothesis" },
+    { name = "pydantic" },
+    { name = "pytest" },
+    { name = "pytest-asyncio" },
+    { name = "testcontainers", extras = ["elasticsearch"] },
+]
+
+[[package]]
 name = "catalog-registry"
 version = "0.1.0"
 source = { editable = "packages/catalog/registry" }
 dependencies = [
     { name = "catalog-application" },
-    { name = "catalog-data-access" },
     { name = "catalog-entrypoint" },
+    { name = "catalog-infrastructure" },
     { name = "config" },
     { name = "dependency-injector" },
     { name = "elasticsearch", extra = ["async"] },
@@ -350,8 +350,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "catalog-application", editable = "packages/catalog/application" },
-    { name = "catalog-data-access", editable = "packages/catalog/data-access" },
     { name = "catalog-entrypoint", editable = "packages/catalog/entrypoint" },
+    { name = "catalog-infrastructure", editable = "packages/catalog/infrastructure" },
     { name = "config", editable = "packages/shared/config" },
     { name = "dependency-injector" },
     { name = "elasticsearch", extras = ["async"] },

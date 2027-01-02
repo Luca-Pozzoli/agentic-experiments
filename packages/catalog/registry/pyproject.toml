@@ -5,8 +5,8 @@ description = "Registry package for catalog context"
 requires-python = ">=3.15"
 dependencies = [
     "catalog-application",
-    "catalog-data-access",
     "catalog-entrypoint",
+    "catalog-infrastructure",
     "config",
     "dependency-injector",
     "elasticsearch[async]",
@@ -18,8 +18,8 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 catalog-application = { workspace = true }
-catalog-data-access = { workspace = true }
 catalog-entrypoint = { workspace = true }
+catalog-infrastructure = { workspace = true }
 config = { workspace = true }
 
 [dependency-groups]

@@ -1,7 +1,7 @@
 [project]
-name = "catalog-data-access"
+name = "catalog-infrastructure"
 version = "0.1.0"
-description = "Data access package for catalog context"
+description = "Infrastructure package for catalog context"
 requires-python = ">=3.15"
 dependencies = [
     "catalog-application",
