@@ -2,9 +2,18 @@ from pathlib import Path
 from typing import Final
 
 import pytest
+from hypothesis import HealthCheck, settings
 
 ROOT_TESTS_FOLDER: Final[str] = "tests"
 PACKAGE_TESTS_FOLDER_PREFIX: Final[str] = "tests_"
+HYPOTHESIS_PROFILE: Final[str] = "workspace"
+
+settings.register_profile(
+    HYPOTHESIS_PROFILE,
+    deadline=None,
+    suppress_health_check=[HealthCheck.function_scoped_fixture],
+)
+settings.load_profile(HYPOTHESIS_PROFILE)
 
 FOLDER_MARKERS: dict[str, str] = {
     "unit": "marks tests as unit tests",

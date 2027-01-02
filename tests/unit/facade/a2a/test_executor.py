@@ -18,14 +18,12 @@ from tests.unit.facade.a2a.conftest import (
     SimpleQueue,
 )
 from tests.unit.facade.a2a.strategy import (
-    async_pbt_settings,
     random_invalid_request_context,
     random_valid_request_context,
 )
 
 
 @pytest.mark.asyncio
-@async_pbt_settings
 @given(valid_request_context=random_valid_request_context())
 async def test_given_valid_message_expect_model_response(
     graph_factory_fixture: Callable[[BaseChatModel], CompiledStateGraph],
@@ -46,7 +44,6 @@ async def test_given_valid_message_expect_model_response(
 
 
 @pytest.mark.asyncio
-@async_pbt_settings
 @given(invalid_request_context=random_invalid_request_context())
 async def test_given_invalid_message_then_expect_default_model_response(
     graph_factory_fixture: Callable[[BaseChatModel], CompiledStateGraph],

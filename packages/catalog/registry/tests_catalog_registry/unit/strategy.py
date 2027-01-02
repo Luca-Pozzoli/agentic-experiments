@@ -1,16 +1,11 @@
 import string
 from typing import Final
 
-from hypothesis import HealthCheck, settings, strategies
+from hypothesis import strategies
 from hypothesis.strategies import DrawFn, SearchStrategy
 from pydantic import AnyHttpUrl, SecretStr
 
 from config import ElasticsearchReadStoreConfig, ReadStoreKind
-
-async_pbt_settings = settings(
-    deadline=None,
-    suppress_health_check=[HealthCheck.function_scoped_fixture],
-)
 
 SINGLE_WORD_STRATEGY: Final[SearchStrategy[str]] = strategies.text(
     alphabet=string.ascii_lowercase, min_size=1, max_size=12

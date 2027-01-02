@@ -2,14 +2,14 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 import pytest
-from catalog_core import CatalogError
-from catalog_entrypoint.langchain.board_game.search import SearchBoardGamesTool
-from catalog_facade import (
+from catalog_application import (
     BoardGameReadModel,
     BoardGamesReader,
     SearchBoardGamesHandler,
     SearchBoardGamesQuery,
 )
+from catalog_domain import CatalogError
+from catalog_entrypoint.langchain.board_game.search import SearchBoardGamesTool
 from langchain_core.tools import BaseTool
 from returns.result import Result
 

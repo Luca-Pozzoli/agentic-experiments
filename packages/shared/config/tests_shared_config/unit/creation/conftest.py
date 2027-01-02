@@ -1,32 +1,32 @@
 from collections.abc import Callable, Iterator
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
 import pytest
 from _pytest.fixtures import SubRequest
-from config.model import FacadeKind, ReadStoreKind
 from pytest import MonkeyPatch
+
+from tests_shared_config.unit.creation.strategy import APP_CONFIG_KINDS, AppConfigKinds
 
 APP_ENV_PREFIX: Final[str] = "APP_"
 
 
-@pytest.fixture(params=list(FacadeKind), ids=lambda kind: kind.name)
-def facade_kind_fixture(request: SubRequest) -> Iterator[FacadeKind]:
-    yield request.param
-
-
-@pytest.fixture(params=list(ReadStoreKind), ids=lambda kind: kind.name)
-def read_store_kind_fixture(request: SubRequest) -> Iterator[ReadStoreKind]:
+@pytest.fixture(
+    params=APP_CONFIG_KINDS,
+    ids=lambda kinds: f"{kinds.facade.name}-{kinds.read_store.name}",
+)
+def app_config_kinds_fixture(request: SubRequest) -> Iterator[AppConfigKinds]:
     yield request.param
 
 
 @pytest.fixture
-def dotenv_file_writer_fixture(tmp_path: Path) -> Iterator[Callable[..., Path]]:
-    def dotenv_file_writer(*contents: dict) -> Path:
+def dotenv_file_writer_fixture(
+    tmp_path: Path,
+) -> Iterator[Callable[[dict[str, Any]], Path]]:
+    def dotenv_file_writer(content: dict[str, Any]) -> Path:
         dotenv_file_path: Path = Path(tmp_path, ".env")
         dotenv_file_path.write_text(
-            "\n".join(_setup_dotenv_file_content(c) for c in contents),
-            encoding="utf-8",
+            _setup_dotenv_file_content(content), encoding="utf-8"
         )
         return dotenv_file_path
 
@@ -34,10 +34,11 @@ def dotenv_file_writer_fixture(tmp_path: Path) -> Iterator[Callable[..., Path]]:
 
 
 @pytest.fixture
-def env_vars_setup_fixture(monkeypatch: MonkeyPatch) -> Iterator[Callable[..., None]]:
-    def setup(*contents: dict) -> None:
-        for content in contents:
-            _inject_env_vars(content, monkeypatch)
+def env_vars_setup_fixture(
+    monkeypatch: MonkeyPatch,
+) -> Iterator[Callable[[dict[str, Any]], None]]:
+    def setup(content: dict[str, Any]) -> None:
+        _inject_env_vars(content, monkeypatch)
 
     yield setup
 
