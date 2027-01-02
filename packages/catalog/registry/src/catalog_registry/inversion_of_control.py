@@ -1,11 +1,11 @@
 from collections.abc import AsyncIterator
 
+from catalog_application import BoardGamesReader, SearchBoardGamesHandler
 from catalog_data_access.elasticsearch.board_game_reader.implementation import (
     ElasticsearchBoardGameReader,
 )
 from catalog_entrypoint.langchain.board_game.search import SearchBoardGamesTool
 from catalog_entrypoint.langchain.skill import CatalogSkill
-from catalog_facade import BoardGamesReader, SearchBoardGamesHandler
 from dependency_injector.containers import DeclarativeContainer
 from dependency_injector.providers import Callable, Dependency, Resource, Singleton
 from elasticsearch import AsyncElasticsearch

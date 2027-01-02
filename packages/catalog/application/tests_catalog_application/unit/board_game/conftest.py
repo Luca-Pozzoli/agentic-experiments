@@ -3,8 +3,12 @@ from dataclasses import dataclass
 from typing import Any
 
 import pytest
+from catalog_application import (
+    BoardGameReadModel,
+    BoardGamesReader,
+    SearchBoardGamesQuery,
+)
 from catalog_core import CatalogError
-from catalog_facade import BoardGameReadModel, BoardGamesReader, SearchBoardGamesQuery
 from returns.result import Result
 
 

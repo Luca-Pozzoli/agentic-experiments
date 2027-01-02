@@ -1,7 +1,7 @@
 import string
 from typing import Any, Final
 
-from catalog_facade import MAXIMUM_SEARCH_LIMIT, BoardGameReadModel
+from catalog_application import MAXIMUM_SEARCH_LIMIT, BoardGameReadModel
 from hypothesis import strategies
 from hypothesis.strategies import DrawFn, SearchStrategy
 

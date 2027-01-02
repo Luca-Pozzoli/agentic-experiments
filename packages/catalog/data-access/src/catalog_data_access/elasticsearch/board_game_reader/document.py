@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from typing import Any, Self
 
+from catalog_application import BoardGameReadModel
 from catalog_core import CatalogError
-from catalog_facade import BoardGameReadModel
 from returns.result import Failure, Result, Success
 
 from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField

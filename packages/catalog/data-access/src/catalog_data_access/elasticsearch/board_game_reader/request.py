@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Any, Self
 
-from catalog_facade import SearchBoardGamesQuery
+from catalog_application import SearchBoardGamesQuery
 
 from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
 

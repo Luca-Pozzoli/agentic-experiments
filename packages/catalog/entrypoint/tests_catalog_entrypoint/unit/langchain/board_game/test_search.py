@@ -3,11 +3,11 @@ from collections.abc import Callable
 from typing import Any, Final
 
 import pytest
+from catalog_application import BoardGameReadModel
 from catalog_core import CatalogError
 from catalog_entrypoint.langchain.board_game.search import (
     SEARCH_BOARD_GAMES_TOOL_NAME,
 )
-from catalog_facade import BoardGameReadModel
 from hypothesis import given, strategies
 from langchain_core.messages import ToolCall, ToolMessage
 from langchain_core.messages.tool import tool_call

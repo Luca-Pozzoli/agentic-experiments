@@ -2,8 +2,7 @@ import json
 from dataclasses import asdict, dataclass
 from typing import Final, NoReturn
 
-from catalog_core import CatalogError
-from catalog_facade import (
+from catalog_application import (
     DEFAULT_SEARCH_LIMIT,
     MAXIMUM_SEARCH_LIMIT,
     MINIMUM_PLAYERS_FILTER,
@@ -12,6 +11,7 @@ from catalog_facade import (
     SearchBoardGamesHandler,
     SearchBoardGamesQuery,
 )
+from catalog_core import CatalogError
 from langchain_core.tools import BaseTool, StructuredTool, ToolException
 from pydantic import BaseModel, ConfigDict, Field
 from returns.future import FutureResult

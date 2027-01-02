@@ -1,7 +1,7 @@
 import string
 from typing import Final
 
-from catalog_facade import (
+from catalog_application import (
     MAXIMUM_SEARCH_LIMIT,
     BoardGameReadModel,
     SearchBoardGamesQuery,

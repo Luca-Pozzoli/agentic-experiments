@@ -4,13 +4,13 @@ from typing import Any
 from uuid import uuid4
 
 import pytest
+from catalog_application import BoardGameReadModel, SearchBoardGamesQuery
 from catalog_core import CatalogError
 from catalog_data_access.elasticsearch.board_game_reader.implementation import (
     BOARD_GAMES_MAPPING,
     ElasticsearchBoardGameReader,
 )
 from catalog_data_access.elasticsearch.board_game_reader.shared import BoardGameField
-from catalog_facade import BoardGameReadModel, SearchBoardGamesQuery
 from elasticsearch import AsyncElasticsearch
 from hypothesis import given
 from pydantic import AnyHttpUrl

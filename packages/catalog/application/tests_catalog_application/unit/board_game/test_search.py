@@ -1,15 +1,15 @@
 import pytest
-from catalog_core import CatalogError
-from catalog_facade import (
+from catalog_application import (
     BoardGameReadModel,
     SearchBoardGamesHandler,
     SearchBoardGamesQuery,
 )
+from catalog_core import CatalogError
 from hypothesis import given, strategies
 from returns.result import Failure, Result, Success
 
-from tests_catalog_facade.unit.board_game.conftest import FakeBoardGamesSearcher
-from tests_catalog_facade.unit.board_game.strategy import (
+from tests_catalog_application.unit.board_game.conftest import FakeBoardGamesSearcher
+from tests_catalog_application.unit.board_game.strategy import (
     random_board_game_read_models,
     random_non_positive_players,
     random_optional_players,

@@ -1,8 +1,8 @@
 from dataclasses import dataclass
 from typing import Any, ClassVar, Final
 
+from catalog_application import BoardGameReadModel, SearchBoardGamesQuery
 from catalog_core import CatalogError
-from catalog_facade import BoardGameReadModel, SearchBoardGamesQuery
 from elasticsearch import ApiError, AsyncElasticsearch, TransportError
 from returns.iterables import Fold
 from returns.result import Failure, Result, Success
