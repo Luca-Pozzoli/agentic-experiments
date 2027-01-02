@@ -6,7 +6,7 @@ requires-python = ">=3.15"
 members = [
     "agentic-experiments",
     "catalog-application",
-    "catalog-core",
+    "catalog-domain",
     "catalog-entrypoint",
     "catalog-infrastructure",
     "catalog-registry",
@@ -45,7 +45,7 @@ source = { editable = "." }
 dependencies = [
     { name = "a2a-sdk", extra = ["fastapi"] },
     { name = "catalog-application" },
-    { name = "catalog-core" },
+    { name = "catalog-domain" },
     { name = "catalog-entrypoint" },
     { name = "catalog-infrastructure" },
     { name = "catalog-registry" },
@@ -75,7 +75,7 @@ dev = [
 requires-dist = [
     { name = "a2a-sdk", extras = ["fastapi"], specifier = "~=1.4.1" },
     { name = "catalog-application", editable = "packages/catalog/application" },
-    { name = "catalog-core", editable = "packages/catalog/core" },
+    { name = "catalog-domain", editable = "packages/catalog/domain" },
     { name = "catalog-entrypoint", editable = "packages/catalog/entrypoint" },
     { name = "catalog-infrastructure", editable = "packages/catalog/infrastructure" },
     { name = "catalog-registry", editable = "packages/catalog/registry" },
@@ -225,7 +225,7 @@ name = "catalog-application"
 version = "0.1.0"
 source = { editable = "packages/catalog/application" }
 dependencies = [
-    { name = "catalog-core" },
+    { name = "catalog-domain" },
     { name = "returns" },
 ]
 
@@ -238,7 +238,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "catalog-core", editable = "packages/catalog/core" },
+    { name = "catalog-domain", editable = "packages/catalog/domain" },
     { name = "returns" },
 ]
 
@@ -250,9 +250,9 @@ dev = [
 ]
 
 [[package]]
-name = "catalog-core"
+name = "catalog-domain"
 version = "0.1.0"
-source = { editable = "packages/catalog/core" }
+source = { editable = "packages/catalog/domain" }
 
 [[package]]
 name = "catalog-entrypoint"
@@ -260,7 +260,7 @@ version = "0.1.0"
 source = { editable = "packages/catalog/entrypoint" }
 dependencies = [
     { name = "catalog-application" },
-    { name = "catalog-core" },
+    { name = "catalog-domain" },
     { name = "langchain-core" },
     { name = "pydantic" },
     { name = "returns" },
@@ -276,7 +276,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "catalog-application", editable = "packages/catalog/application" },
-    { name = "catalog-core", editable = "packages/catalog/core" },
+    { name = "catalog-domain", editable = "packages/catalog/domain" },
     { name = "langchain-core" },
     { name = "pydantic" },
     { name = "returns" },
@@ -295,7 +295,7 @@ version = "0.1.0"
 source = { editable = "packages/catalog/infrastructure" }
 dependencies = [
     { name = "catalog-application" },
-    { name = "catalog-core" },
+    { name = "catalog-domain" },
     { name = "elasticsearch", extra = ["async"] },
     { name = "returns" },
 ]
@@ -312,7 +312,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "catalog-application", editable = "packages/catalog/application" },
-    { name = "catalog-core", editable = "packages/catalog/core" },
+    { name = "catalog-domain", editable = "packages/catalog/domain" },
     { name = "elasticsearch", extras = ["async"] },
     { name = "returns" },
 ]

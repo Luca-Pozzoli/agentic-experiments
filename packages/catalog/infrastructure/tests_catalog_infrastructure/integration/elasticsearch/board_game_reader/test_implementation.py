@@ -5,7 +5,7 @@ from uuid import uuid4
 
 import pytest
 from catalog_application import BoardGameReadModel, SearchBoardGamesQuery
-from catalog_core import CatalogError
+from catalog_domain import CatalogError
 from catalog_infrastructure.elasticsearch.board_game_reader.implementation import (
     BOARD_GAMES_MAPPING,
     ElasticsearchBoardGameReader,

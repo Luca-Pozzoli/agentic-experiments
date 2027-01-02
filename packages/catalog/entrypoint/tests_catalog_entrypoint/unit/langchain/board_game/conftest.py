@@ -8,7 +8,7 @@ from catalog_application import (
     SearchBoardGamesHandler,
     SearchBoardGamesQuery,
 )
-from catalog_core import CatalogError
+from catalog_domain import CatalogError
 from catalog_entrypoint.langchain.board_game.search import SearchBoardGamesTool
 from langchain_core.tools import BaseTool
 from returns.result import Result

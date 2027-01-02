@@ -4,7 +4,7 @@ from typing import Any, Final
 
 import pytest
 from catalog_application import BoardGameReadModel
-from catalog_core import CatalogError
+from catalog_domain import CatalogError
 from catalog_entrypoint.langchain.board_game.search import (
     SEARCH_BOARD_GAMES_TOOL_NAME,
 )

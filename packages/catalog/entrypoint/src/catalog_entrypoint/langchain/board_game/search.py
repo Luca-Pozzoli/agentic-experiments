@@ -11,7 +11,7 @@ from catalog_application import (
     SearchBoardGamesHandler,
     SearchBoardGamesQuery,
 )
-from catalog_core import CatalogError
+from catalog_domain import CatalogError
 from langchain_core.tools import BaseTool, StructuredTool, ToolException
 from pydantic import BaseModel, ConfigDict, Field
 from returns.future import FutureResult

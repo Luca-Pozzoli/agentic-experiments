@@ -5,7 +5,7 @@ description = "Entrypoint package for catalog context"
 requires-python = ">=3.15"
 dependencies = [
     "catalog-application",
-    "catalog-core",
+    "catalog-domain",
     "langchain-core",
     "pydantic",
     "returns",
@@ -17,7 +17,7 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 catalog-application = { workspace = true }
-catalog-core = { workspace = true }
+catalog-domain = { workspace = true }
 
 [dependency-groups]
 dev = [

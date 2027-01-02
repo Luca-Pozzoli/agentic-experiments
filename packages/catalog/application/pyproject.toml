@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Application package for catalog context"
 requires-python = ">=3.15"
 dependencies = [
-    "catalog-core",
+    "catalog-domain",
     "returns"
 ]
 
@@ -13,7 +13,7 @@ requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
-catalog-core = { workspace = true }
+catalog-domain = { workspace = true }
 
 [dependency-groups]
 dev = [

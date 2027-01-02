@@ -4,7 +4,7 @@ from catalog_application import (
     SearchBoardGamesHandler,
     SearchBoardGamesQuery,
 )
-from catalog_core import CatalogError
+from catalog_domain import CatalogError
 from hypothesis import given, strategies
 from returns.result import Failure, Result, Success
 

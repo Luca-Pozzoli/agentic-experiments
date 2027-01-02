@@ -21,7 +21,7 @@ This project is managed as an [uv workspace](https://docs.astral.sh/uv/concepts/
 
 More specifically:
 - the `src` acts as a `composition root` for the whole project.
-- each `bounded context` is contained in the corresponding folder under the `packages` one, split into `application`, `core`, `entrypoint`, `infrastructure` and `registry`.
+- each `bounded context` is contained in the corresponding folder under the `packages` one, split into `application`, `domain`, `entrypoint`, `infrastructure` and `registry`.
 - each package containing reusable logic is placed inside the corresponding folder under the `packages/shared` path.
 
 In order to add a new package, the following command can be used

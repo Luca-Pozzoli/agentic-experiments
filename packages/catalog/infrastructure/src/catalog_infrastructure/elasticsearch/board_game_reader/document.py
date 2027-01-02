@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from typing import Any, Self
 
 from catalog_application import BoardGameReadModel
-from catalog_core import CatalogError
+from catalog_domain import CatalogError
 from returns.result import Failure, Result, Success
 
 from catalog_infrastructure.elasticsearch.board_game_reader.shared import BoardGameField

@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Final, Protocol, Self
 
-from catalog_core import CatalogError
+from catalog_domain import CatalogError
 from returns.result import Failure, Result, Success
 
 DEFAULT_SEARCH_LIMIT: Final[int] = 10

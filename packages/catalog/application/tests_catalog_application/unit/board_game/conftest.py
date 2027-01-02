@@ -8,7 +8,7 @@ from catalog_application import (
     BoardGamesReader,
     SearchBoardGamesQuery,
 )
-from catalog_core import CatalogError
+from catalog_domain import CatalogError
 from returns.result import Result
 
 
